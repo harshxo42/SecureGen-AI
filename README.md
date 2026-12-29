@@ -1,6 +1,6 @@
 # SecureGen AI — DevSecOps & Product Security Assessment Platform
 
-> **Assessment Notice:** SecureGen AI is a **synthetic demonstration platform** built for the **EDXSO DevSecOps & Product Security Intern Assignment 1**. All users, products, credit balances, video generations (`30–90s` simulated worker sleep), and incident scenarios are synthetic and run exclusively on free local Docker infrastructure. No paid APIs or external production systems are used, and no claims of live production deployment or executed GitHub-hosted CI runs are made until explicitly pushed and verified.
+> **Assessment Notice:** SecureGen AI is a **synthetic demonstration platform** built for the **EDXSO DevSecOps & Product Security Intern Assignment 1**. All users, products, credit balances, video generations (`30–90s` simulated worker sleep), and incident scenarios are synthetic and run exclusively on free local Docker infrastructure. No paid APIs or external production systems are used, and no claims of live production deployment are made. Hosted GitHub Actions CI/CD execution has been verified on private repository `https://github.com/harshxo42/SecureGen-AI` (Run [`52546483590`](https://github.com/harshxo42/SecureGen-AI/actions/runs/52546483590), commit `1c1b5c5`).
 
 ---
 
@@ -64,7 +64,7 @@ Detailed explanations and all seven rendered `.svg` / `.png` diagrams live in [d
 - **Monitoring Architecture:** [05_monitoring_alerting_architecture.svg](docs/diagrams/05_monitoring_alerting_architecture.svg) & [docs/MONITORING.md](docs/MONITORING.md).
 - **Measured Silent-Outage Detection:** Reproducing the frontend misconfiguration (`VITE_API_BASE_URL=http://localhost:8000/api`) triggered `GenerationUserJourneyFailure` via headless Chromium in **`71.07s`** (under the 5-minute SLA) while `/api/health/ready` stayed `200 OK`, recovering in **`45.11s`** after restoring `/api`.
 - **DevSecOps Pipeline:** [06_devsecops_cicd_pipeline.svg](docs/diagrams/06_devsecops_cicd_pipeline.svg), [.github/workflows/ci-security.yml](.github/workflows/ci-security.yml), and [docs/CICD_POLICY.md](docs/CICD_POLICY.md).
-  - *Note:* All underlying gates (`gitleaks`, `pip-audit`, `npm audit`, `pytest`, bundle IP check, `trivy`) are verified locally via [scripts/run_security_scans.ps1](scripts/run_security_scans.ps1); remote GitHub Actions execution is pending repository push.
+  - *Hosted CI/CD Verified:* All four jobs in `DevSecOps Security & Quality Gates` passed on GitHub-hosted runners (Run [`52546483590`](https://github.com/harshxo42/SecureGen-AI/actions/runs/52546483590), commit `1c1b5c5`, `2m 30s`: `Secret Scan (Gitleaks)` `7s`, `Dependency Vulnerability Scans` `28s`, `Automated Tests & Bundle IP Check` `33s`, `Container Image & IaC Scan (Trivy)` `1m 39s`), following remediation of the initial `trivy-action@0.29.0` tag reference failure in Run [`52544412341`](https://github.com/harshxo42/SecureGen-AI/actions/runs/52544412341). Local parity is verified via [scripts/run_security_scans.ps1](scripts/run_security_scans.ps1).
 
 ---
 
