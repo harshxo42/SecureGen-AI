@@ -1,0 +1,26 @@
+{
+  "unauthenticated_scraping_30_burst": {
+    "200": 7,
+    "429": 23
+  },
+  "single_user_authenticated_scraping_25_burst": {
+    "200": 12,
+    "429": 13
+  },
+  "single_user_generate_10_burst": {
+    "202": 6,
+    "429": 4
+  },
+  "live_concurrent_credit_test": {
+    "codes": [
+      402,
+      402,
+      202,
+      202
+    ],
+    "202_count": 2,
+    "402_count": 2
+  },
+  "live_idor_check_status": 404,
+  "db_credit_invariant_violations": 0
+}

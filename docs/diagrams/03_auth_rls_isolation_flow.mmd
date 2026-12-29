@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant N as Nginx Edge (:3000)
+    participant A as FastAPI API (deps.py)
+    participant R as Redis Rate Limiter
+    participant P as PostgreSQL (RLS)
+
+    C->>N: GET/POST /api/* (Authorization: Bearer <token>)
+    alt Missing or non-3-part JWT format
+        N-->>N: Key by $binary_remote_addr (unauth_api_limit 5r/s)
+    else Syntactic 3-part JWT
+        N-->>N: Key by token (user_api_limit / user_gen_limit) + nat_ip_ceiling
+    end
+    N->>A: Forward request + X-Real-IP + X-Request-ID
+
+    A->>R: Check rl:bad_auth:<ip> (>10 failures in 60s?)
+    alt Excessive invalid tokens from IP
+        R-->>A: Count > 10
+        A-->>C: HTTP 429 Too Many Requests (Retry-After: 60)
+    end
+
+    A->>A: decode_access_token() (HS256, iss, aud, typ=access, exp)
+    alt Invalid / Expired / Forged JWT
+        A->>R: Increment rl:bad_auth:<ip> + record_auth_failure
+        A-->>C: HTTP 401 Unauthorized (or 429 if >10)
+    end
+
+    A->>P: BEGIN + set_config('app.current_user_id', uid, true)
+    P->>P: RLS Policy enforces id = current_user_id
+    P-->>A: User row (verified active & role == token_role)
+    A->>R: Check rl:user:api:<user_id> (120 req/10s)
+    A->>P: SELECT set_config('app.current_role', user.role, true)
+    A->>P: Query tenant-owned products / jobs / ledger (FORCE RLS)
+    P-->>A: Only rows owned by current_user_id (or all if admin)
+    A-->>C: HTTP 200 / 202 (403/404 for cross-tenant IDs)

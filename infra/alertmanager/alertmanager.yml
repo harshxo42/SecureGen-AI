@@ -1,0 +1,12 @@
+global:
+  resolve_timeout: 2m
+
+route:
+  group_by: ["alertname", "severity"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  receiver: "local-alertmanager-ui"
+
+receivers:
+  - name: "local-alertmanager-ui"

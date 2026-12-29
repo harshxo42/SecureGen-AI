@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph Assets["Assets"]
+        A1["Public Edge & Frontend SPA"]
+        A2["FastAPI Auth, Jobs & Admin APIs"]
+        A3["PostgreSQL Data & Credit Ledger"]
+        A4["Proprietary Prompts & Secrets"]
+    end
+
+    subgraph Threats["Threats Identified"]
+        T1["Edge Bypass (:8000), Scraping & Random Token Flood (SEC-01, SEC-03, SEC-08)"]
+        T2["Cross-Tenant IDOR, JWT Tampering & Mass Assignment (SEC-04)"]
+        T3["Superuser DB Access, Missing RLS & Ledger Tampering (SEC-02)"]
+        T4["Bundle Source Maps, Raw Errors & Dependency CVEs (SEC-05, SEC-06)"]
+    end
+
+    subgraph Controls["Implemented Controls"]
+        C1["Port 8000 Closed, Nginx WAF/429, JWT-Format Check + Redis Invalid-Auth 429"]
+        C2["Strict JWT Claims, DB Role Check, extra=forbid, require_admin"]
+        C3["securegen_runtime (NOBYPASSRLS), FORCE RLS, Append-Only Ledger"]
+        C4["sourcemap: false, Server Prompts, Sanitized Errors, CI Gates (pip/npm/Trivy/Gitleaks)"]
+    end
+
+    subgraph Evidence["Verified Evidence"]
+        E1["verify_phase3_controls.py, verify_phase6_security.py (403/405/429)"]
+        E2["pytest (16 passed), test_security.py, verify_phase5_security_and_credits.py"]
+        E3["Direct psql RLS checks (0 cross-tenant rows, DELETE denied)"]
+        E4["security_scans_phase6.txt (0 CVEs pip/npm, 0 CRITICAL Trivy, 0 leaks)"]
+    end
+
+    A1 --> T1 --> C1 --> E1
+    A2 --> T2 --> C2 --> E2
+    A3 --> T3 --> C3 --> E3
+    A4 --> T4 --> C4 --> E4

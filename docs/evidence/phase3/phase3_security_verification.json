@@ -1,0 +1,78 @@
+{
+  "direct_port_8000_blocked": {
+    "status": null,
+    "detail": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+  },
+  "edge_security_headers": {
+    "server": "nginx",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  },
+  "blocked_internal_paths": {
+    "/api/openapi.json": 404,
+    "/api/docs": 404,
+    "/metrics": 403,
+    "/api/metrics": 403
+  },
+  "waf_checks": {
+    "scanner_ua_sqlmap": 403,
+    "empty_ua": 403,
+    "hidden_env_probe": 403,
+    "path_traversal": 403,
+    "sqli_query_arg": 403,
+    "disallowed_method_trace": 405
+  },
+  "rate_limit_tests": {
+    "auth_login_12_burst": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429
+    ],
+    "api_scrape_25_burst": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429
+    ]
+  },
+  "postgres_roles_and_rls": {
+    "role_and_table_flags": "rolname      | rolsuper | rolcreaterole | rolcreatedb | rolbypassrls \n-------------------+----------+---------------+-------------+--------------\n securegen_app     | t        | t             | t           | t\n securegen_runtime | f        | f             | f           | f\n securegen_worker  | f        | f             | f           | t\n(3 rows)\n\n    relname    | relrowsecurity | relforcerowsecurity \n---------------+----------------+---------------------\n credit_ledger | t              | t\n products      | t              | t\n users         | t              | t\n video_jobs    | t              | t\n(4 rows)",
+    "rls_isolation_queries": "no_context_users \n------------------\n                0\n(1 row)\n\n no_context_jobs \n-----------------\n               0\n(1 row)\n\n no_context_ledger \n-------------------\n                 0\n(1 row)\n\nBEGIN\n              set_config              \n--------------------------------------\n 6eeae395-77d3-4194-964a-9a54e7799470\n(1 row)\n\n u1_visible_users_all \n----------------------\n                    1\n(1 row)\n\n u1_can_see_u2_jobs \n--------------------\n                  0\n(1 row)\n\n u1_own_jobs \n-------------\n           1\n(1 row)\n\nCOMMIT",
+    "alembic_version_access": "ERROR:  permission denied for table alembic_version",
+    "credit_ledger_delete_access": "ERROR:  permission denied for table credit_ledger"
+  },
+  "frontend_bundle_audit": "total 164\ndrwxr-xr-x    2 root     root          4096 Dec 29 14:36 .\ndrwxr-xr-x    1 root     root          4096 Dec 29 14:36 ..\n-rw-r--r--    1 root     root        154171 Dec 29 14:36 index-BGvb2DPm.js\n-rw-r--r--    1 root     root          3630 Dec 29 14:36 index-uHt9QlAJ.css"
+}

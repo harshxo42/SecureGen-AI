@@ -1,0 +1,125 @@
+{
+  "live_backend_metrics_routes": [
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/auth/me\",status_class=\"2xx\"} 42.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/auth/me\",status_class=\"4xx\"} 8.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/credits/ledger\",status_class=\"2xx\"} 42.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/health\",status_class=\"2xx\"} 71.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/health/ready\",status_class=\"2xx\"} 64.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/health/ready\",status_class=\"5xx\"} 0.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/api/jobs\",status_class=\"2xx\"} 42.0",
+    "securegen_http_requests_total{method=\"GET\",route=\"/unmatched\",status_class=\"4xx\"} 2.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/admin/reconcile\",status_class=\"4xx\"} 1.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/auth/login\",status_class=\"2xx\"} 22.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/auth/login\",status_class=\"4xx\"} 6.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/generate\",status_class=\"2xx\"} 21.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/generate\",status_class=\"4xx\"} 0.0",
+    "securegen_http_requests_total{method=\"POST\",route=\"/api/generate\",status_class=\"5xx\"} 0.0"
+  ],
+  "prometheus_5m_increase_by_route": {
+    "/api/health/ready": 29.474,
+    "/api/auth/login": 9.474,
+    "/api/auth/me": 18.947,
+    "/api/jobs": 18.947,
+    "/api/credits/ledger": 18.947,
+    "/api/generate": 9.474,
+    "/api/health": 0.0,
+    "/unmatched": 0.0,
+    "/api/admin/reconcile": 0.0
+  },
+  "historical_unprefixed_routes_2h": {
+    "/health/ready": 85.448,
+    "/auth/login": 27.5,
+    "/auth/me": 56.099,
+    "/jobs": 52.963,
+    "/credits/ledger": 52.963,
+    "/generate": 26.481,
+    "/admin/reconcile": 0.0,
+    "/health": 21.955
+  },
+  "prometheus_tsdb_current_series": [
+    [
+      "/api/health/ready",
+      "GET",
+      "2xx",
+      "64"
+    ],
+    [
+      "/api/auth/login",
+      "POST",
+      "2xx",
+      "22"
+    ],
+    [
+      "/api/auth/me",
+      "GET",
+      "2xx",
+      "42"
+    ],
+    [
+      "/api/jobs",
+      "GET",
+      "2xx",
+      "42"
+    ],
+    [
+      "/api/credits/ledger",
+      "GET",
+      "2xx",
+      "42"
+    ],
+    [
+      "/api/generate",
+      "POST",
+      "2xx",
+      "21"
+    ],
+    [
+      "/api/generate",
+      "POST",
+      "4xx",
+      "0"
+    ],
+    [
+      "/api/health/ready",
+      "GET",
+      "5xx",
+      "0"
+    ],
+    [
+      "/api/generate",
+      "POST",
+      "5xx",
+      "0"
+    ],
+    [
+      "/api/auth/me",
+      "GET",
+      "4xx",
+      "8"
+    ],
+    [
+      "/api/health",
+      "GET",
+      "2xx",
+      "71"
+    ],
+    [
+      "/unmatched",
+      "GET",
+      "4xx",
+      "2"
+    ],
+    [
+      "/api/auth/login",
+      "POST",
+      "4xx",
+      "6"
+    ],
+    [
+      "/api/admin/reconcile",
+      "POST",
+      "4xx",
+      "1"
+    ]
+  ]
+}

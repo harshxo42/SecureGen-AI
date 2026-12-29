@@ -1,0 +1,33 @@
+{
+  "status_counts": {
+    "200": 891,
+    "202": 362
+  },
+  "endpoint_status_counts": {
+    "/api/jobs": {
+      "200": 78
+    },
+    "/api/auth/me": {
+      "200": 275
+    },
+    "/api/generate": {
+      "202": 362
+    },
+    "/api/jobs/{id}": {
+      "200": 538
+    }
+  },
+  "jobs_created_count": 362,
+  "sample_job_ids": [
+    "0ef0d7ee-c93d-4604-97dc-92b31aec9298",
+    "78b75404-5833-4bab-98bf-76c3dfd5c2f5",
+    "f27e7f65-8537-42d7-84a2-dbed0be2d00a",
+    "3b7744d0-f18e-4455-b846-d1726e69c4e7",
+    "aaf0593d-154d-4130-8551-5e347893b36a",
+    "cef48598-4117-4836-b367-06f749b748ab",
+    "d4ffd0ac-3100-4c1e-83c9-3db79f290323",
+    "b35aacf9-8060-4dea-b557-a4e6e7319756",
+    "cd112a67-f618-4372-a40c-1c7898783a30",
+    "ebb1a8aa-f9a1-4687-a1d3-3d69a9479e81"
+  ]
+}

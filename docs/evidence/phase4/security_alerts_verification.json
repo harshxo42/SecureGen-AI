@@ -1,0 +1,24 @@
+{
+  "admin_attempt_http_code": 403,
+  "auth_401_count": 8,
+  "volume_burst_code_counts": {
+    "200": 60
+  },
+  "fired_security_alerts": {
+    "UnexpectedAdminActivity": {
+      "fired_after_seconds": 18.43,
+      "severity": "warning",
+      "summary": "Administrative endpoint invocation or unauthorized probe detected"
+    },
+    "RepeatedAuthorizationFailures": {
+      "fired_after_seconds": 33.45,
+      "severity": "warning",
+      "summary": "Repeated authentication or authorization failures detected"
+    },
+    "AbnormalAPIRequestVolume": {
+      "fired_after_seconds": 48.47,
+      "severity": "warning",
+      "summary": "Abnormal API request volume detected"
+    }
+  }
+}

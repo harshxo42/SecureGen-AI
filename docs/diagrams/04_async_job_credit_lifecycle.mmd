@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Queued: POST /api/generate (Idempotency-Key) + Reserve 10 credits (credits_reserved += 10)
+    Queued --> Processing: Celery Worker picks task + Check terminal guard + Set started_at
+    Processing --> Completed: 30-90s sim finishes -> capture_credits_for_job() (balance -= 10, reserved -= 10)
+    Processing --> RetryQueued: Transient failure (retry_count < max_retries) -> Exponential backoff
+    RetryQueued --> Processing: Same attempt_number (No extra reserve)
+    Processing --> Failed: Exhausted retries or simulated failure -> release_credits_for_job() (reserved -= 10)
+    Queued --> Failed: Celery Beat reconcile_stale_jobs (>600s) -> release_credits_for_job()
+    Processing --> Failed: Celery Beat reconcile_stale_jobs (>600s) -> Terminal guard blocks late redelivery
+    Failed --> Queued: POST /api/jobs/{id}/retry -> attempt_number += 1 + New reserve
+    Completed --> [*]

@@ -1,0 +1,20 @@
+title = "SecureGen AI Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow placeholder templates, gitignored local .env in dir scans (git tracking enforced separately), and Trivy/NPM JSON scan evidence files"
+paths = [
+  '''^\.env$''',
+  '''^\.env\.example$''',
+  '''^docs/evidence/phase4/trivy_.*\.json$''',
+  '''^docs/evidence/phase4/pip_audit_.*\.json$''',
+  '''^docs/evidence/phase4/npm_audit_.*\.json$''',
+  '''^docs/evidence/phase4/gitleaks_.*\.json$''',
+]
+regexes = [
+  '''CHANGE_ME_LOCAL_.*''',
+  '''CHANGE_ME_REPLACE_WITH_.*''',
+  '''test-only-ephemeral-signing-key-32-chars''',
+]

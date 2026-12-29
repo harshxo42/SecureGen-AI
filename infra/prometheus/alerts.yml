@@ -1,0 +1,107 @@
+groups:
+  - name: securegen_operational_alerts
+    rules:
+      - alert: GenerationUserJourneyFailure
+        expr: securegen_synthetic_generate_success == 0 or securegen_synthetic_frontend_api_mismatch == 1
+        for: 30s
+        labels:
+          severity: critical
+          team: devsecops
+        annotations:
+          summary: "Synthetic frontend video generation journey is failing"
+          description: "Headless Chromium probe failed to sign in or submit a generation job via the frontend (api_mismatch={{ $value }}). This detects frontend-to-API misconfigurations such as calling http://localhost:8000/api even when backend /api/health remains green."
+          threshold: "securegen_synthetic_generate_success == 0 OR securegen_synthetic_frontend_api_mismatch == 1 for 30s"
+          runbook_action: "Check frontend Nginx proxy config, inspect built JS bundle for hardcoded localhost URLs, verify /api/generate responses in browser network logs, and roll back frontend deployment if misconfigured."
+
+      - alert: HighAPIErrorRate
+        expr: |
+          (
+            sum(rate(securegen_http_requests_total{status_class="5xx"}[2m]))
+            /
+            clamp_min(sum(rate(securegen_http_requests_total[2m])), 0.001)
+          ) > 0.05
+          and
+          sum(increase(securegen_http_requests_total{status_class="5xx"}[2m])) >= 3
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "High 5xx API error rate (> 5%)"
+          description: "FastAPI 5xx error ratio exceeded 5% over the last 2 minutes with at least 3 server errors."
+          threshold: "> 5% 5xx ratio (>= 3 errors in 2m) for 1m"
+          runbook_action: "Inspect backend JSON logs by request_id, check database/Redis connectivity, and verify recent backend deployments."
+
+      - alert: WorkerUnavailable
+        expr: securegen_workers_online == 0
+        for: 30s
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "No active Celery workers online"
+          description: "Zero Celery workers have published a Redis heartbeat within the last 25s. Queued video generation jobs will stall."
+          threshold: "securegen_workers_online == 0 for 30s"
+          runbook_action: "Check docker-compose ps and worker logs; restart worker container and verify Redis broker reachability."
+
+      - alert: ExcessiveQueueBacklogOrStalledJobs
+        expr: securegen_redis_queue_length > 20 or securegen_jobs_stale_count > 0
+        for: 1m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "Excessive Celery queue backlog or stalled jobs detected"
+          description: "Redis Celery queue length exceeded 20 or stale jobs exceeded timeout without worker progress."
+          threshold: "queue_length > 20 OR stale_count > 0 for 1m"
+          runbook_action: "Verify worker concurrency and health, scale worker replicas if load is legitimate, and check Celery Beat reconciliation logs."
+
+      - alert: DependencyConnectivityLoss
+        expr: securegen_dependency_up == 0
+        for: 30s
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "Backend lost connectivity to {{ $labels.dependency }}"
+          description: "Backend dependency health probe for {{ $labels.dependency }} is down."
+          threshold: "securegen_dependency_up == 0 for 30s"
+          runbook_action: "Inspect postgres/redis container health, network isolation, and credentials."
+
+  - name: securegen_security_alerts
+    rules:
+      - alert: RepeatedAuthorizationFailures
+        expr: sum(increase(securegen_auth_failures_total[2m])) >= 5
+        for: 15s
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "Repeated authentication or authorization failures detected"
+          description: "5 or more 401/403 authentication, token, role, or ownership failures occurred within 2 minutes."
+          threshold: "increase(securegen_auth_failures_total[2m]) >= 5 for 15s"
+          runbook_action: "Inspect Nginx and backend JSON logs for source behavior, verify whether an IDOR/credential-stuffing probe is underway, and verify rate limits."
+
+      - alert: AbnormalAPIRequestVolume
+        expr: sum(rate(securegen_http_requests_total[1m])) > 0.8
+        for: 15s
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "Abnormal API request volume detected"
+          description: "FastAPI request rate exceeded 0.8 req/s (~7x normal baseline traffic), indicating a burst, scraping probe, or load spike."
+          threshold: "sum(rate(securegen_http_requests_total[1m])) > 0.8 for 15s"
+          runbook_action: "Check Nginx access logs and 429 rate-limit responses, verify synthetic-probe health, and confirm no unauthorized scraping is occurring."
+
+      - alert: UnexpectedAdminActivity
+        expr: sum(increase(securegen_admin_activity_total[5m])) >= 1
+        for: 0s
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "Administrative endpoint invocation or unauthorized probe detected"
+          description: "An administrative endpoint (/api/admin/reconcile) was invoked or probed within the last 5 minutes."
+          threshold: "increase(securegen_admin_activity_total[5m]) >= 1"
+          runbook_action: "Correlate request_id in backend JSON logs to verify whether activity was authorized maintenance or an unauthorized privilege escalation attempt."

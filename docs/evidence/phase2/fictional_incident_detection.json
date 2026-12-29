@@ -1,0 +1,59 @@
+{
+  "incident_simulation": "Frontend built with VITE_API_BASE_URL=http://localhost:8000/api",
+  "backend_health_during_incident": {
+    "status": "ready",
+    "database": "ok",
+    "redis": "ok"
+  },
+  "direct_signup_status_during_incident": 201,
+  "detection_time_seconds": 71.07,
+  "within_five_minutes": true,
+  "recovery_time_seconds": 45.11,
+  "fired_alert": {
+    "annotations": {
+      "description": "Headless Chromium probe failed to sign in or submit a generation job via the frontend (api_mismatch=0). This detects frontend-to-API misconfigurations such as calling http://localhost:8000/api even when backend /api/health remains green.",
+      "runbook_action": "Check frontend Nginx proxy config, inspect built JS bundle for hardcoded localhost URLs, verify /api/generate responses in browser network logs, and roll back frontend deployment if misconfigured.",
+      "summary": "Synthetic frontend video generation journey is failing",
+      "threshold": "securegen_synthetic_generate_success == 0 OR securegen_synthetic_frontend_api_mismatch == 1 for 30s"
+    },
+    "endsAt": "2026-12-29T11:29:04.225Z",
+    "fingerprint": "3329a2335c6d4de8",
+    "receivers": [
+      {
+        "name": "local-alertmanager-ui"
+      }
+    ],
+    "startsAt": "2026-12-29T11:25:04.225Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-29T11:25:04.231Z",
+    "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=securegen_synthetic_generate_success+%3D%3D+0+or+securegen_synthetic_frontend_api_mismatch+%3D%3D+1&g0.tab=1",
+    "labels": {
+      "alertname": "GenerationUserJourneyFailure",
+      "instance": "synthetic-probe:9115",
+      "job": "synthetic-probe",
+      "severity": "critical",
+      "team": "devsecops"
+    }
+  },
+  "probe_logs_during_incident": [
+    "securegen-synthetic-probe  | {\"error\": \"Timeout 15000ms exceeded while waiting for event \\\"response\\\"\", \"api_mismatch\": 0, \"failed_urls\": [], \"event\": \"synthetic_probe_failed\", \"timestamp\": \"2026-12-29T11:16:58.166036Z\", \"level\": \"error\"}",
+    "securegen-synthetic-probe  | {\"error\": \"Timeout 15000ms exceeded while waiting for event \\\"response\\\"\", \"api_mismatch\": 0, \"failed_urls\": [], \"event\": \"synthetic_probe_failed\", \"timestamp\": \"2026-12-29T11:17:43.782155Z\", \"level\": \"error\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.717, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:18:14.505214Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"port\": 9115, \"frontend_url\": \"http://frontend:3000\", \"event\": \"synthetic_probe_exporter_started\", \"timestamp\": \"2026-12-29T11:18:34.412637Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.698, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:18:35.110931Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.735, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:19:05.854142Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.725, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:19:36.587859Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.735, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:20:07.329363Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.676, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:20:38.014330Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"error\": \"Locator.click: Timeout 15000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\\\"button\\\", name=\\\"Generate Video Ad\\\")\\n  -     - locator resolved to <button disabled type=\\\"submit\\\" class=\\\"btn btn-primary\\\">Generate Video Ad</button>\\n  -   - attempting click action\\n  -     2 \\u00d7 waiting for element to be visible, enabled and stable\\n  -       - element is not enabled\\n  -     - retrying click action\\n  -     - waiting 20ms\\n  -     2 \\u00d7 waiting for element to be visible, enabled and stable\\n  -       - element is not enabled\\n  -     - retrying click action\\n  -       - waiting 100ms\\n  -     29 \\u00d7 waiting for element to be visible, enabled and stable\\n  -        - element is not enabled\\n  -      - retrying click action\\n  -        - waiting 500ms\\n\", \"api_mismatch\": 0, \"failed_urls\": [], \"event\": \"synthetic_probe_failed\", \"timestamp\": \"2026-12-29T11:21:23.655169Z\", \"level\": \"error\"}",
+    "securegen-synthetic-probe  | {\"error\": \"Locator.click: Timeout 15000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\\\"button\\\", name=\\\"Generate Video Ad\\\")\\n  -     - locator resolved to <button disabled type=\\\"submit\\\" class=\\\"btn btn-primary\\\">Generate Video Ad</button>\\n  -   - attempting click action\\n  -     2 \\u00d7 waiting for element to be visible, enabled and stable\\n  -       - element is not enabled\\n  -     - retrying click action\\n  -     - waiting 20ms\\n  -     2 \\u00d7 waiting for element to be visible, enabled and stable\\n  -       - element is not enabled\\n  -     - retrying click action\\n  -       - waiting 100ms\\n  -     29 \\u00d7 waiting for element to be visible, enabled and stable\\n  -        - element is not enabled\\n  -      - retrying click action\\n  -        - waiting 500ms\\n\", \"api_mismatch\": 0, \"failed_urls\": [], \"event\": \"synthetic_probe_failed\", \"timestamp\": \"2026-12-29T11:22:09.312460Z\", \"level\": \"error\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.715, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:22:40.036695Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.639, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:23:10.685270Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"duration_seconds\": 0.779, \"event\": \"synthetic_probe_passed\", \"timestamp\": \"2026-12-29T11:23:41.474226Z\", \"level\": \"info\"}",
+    "securegen-synthetic-probe  | {\"error\": \"Timeout 15000ms exceeded while waiting for event \\\"response\\\"\", \"api_mismatch\": 1, \"failed_urls\": [\"http://localhost:8000/api/auth/login\", \"http://localhost:8000/api/auth/login (net::ERR_CONNECTION_REFUSED)\"], \"event\": \"synthetic_probe_failed\", \"timestamp\": \"2026-12-29T11:24:26.977280Z\", \"level\": \"error\"}"
+  ]
+}

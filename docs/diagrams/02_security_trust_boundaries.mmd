@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph Untrusted["Zone 0: Untrusted Host / Client"]
+        Client["Browser / API Client / Controlled Scraper"]
+    end
+
+    subgraph EdgeNet["Zone 1: edge_net (Exposed Host Port :3000 Only)"]
+        Nginx["Nginx Edge Reverse Proxy (:3000)\nControls: WAF (403/405), 1MB Body Cap,\nJWT-Format & IP Rate Limits (429),\nCSP/XFO/nosniff, /metrics Blocked (403)"]
+        Probe["synthetic-probe\n(edge_net + monitoring_net)"]
+    end
+
+    subgraph AppBoundary["Zone 2: Application & Monitoring Bridge"]
+        API["FastAPI Backend (:8000 internal only)\nControls: JWT Claims + DB Role Match,\nRedis Bad-Auth & User Limits (429),\nextra=forbid, Sanitized Errors,\nServer-Side Prompts"]
+        Mon["Prometheus (127.0.0.1:9090)\nGrafana (127.0.0.1:3001)\nAlertmanager (127.0.0.1:9093)\nExporters (internal)"]
+    end
+
+    subgraph BackendNet["Zone 3: backend_net (internal: true — No Internet Egress)"]
+        PG[("PostgreSQL 16 (5432 internal)\n- securegen_app (Migrations Only)\n- securegen_runtime (NOBYPASSRLS + RLS)\n- securegen_worker (BYPASSRLS)\n- Append-Only credit_ledger")]
+        Redis[("Redis 7 (6379 internal)\nQueue + Rate Limits + Heartbeats")]
+        Worker["Celery Worker & Beat\n(Non-root appuser 10001)"]
+    end
+
+    Client -->|"HTTP :3000\n(Port 8000 Refused)"| Nginx
+    Nginx -->|"Proxy /api/* + X-Request-ID"| API
+    Probe -->|"UI Check"| Nginx
+    API -->|"Transaction-local RLS\nset_config(app.current_user_id)"| PG
+    API --> Redis
+    Worker --> Redis
+    Worker --> PG
+    Mon -.->|"monitoring_net Scrapes"| API
+    Mon -.->|"monitoring_net Scrapes"| Probe

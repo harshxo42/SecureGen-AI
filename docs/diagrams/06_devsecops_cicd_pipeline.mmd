@@ -1,0 +1,9 @@
+flowchart LR
+    Push["Git Push / PR to main\n(.github/workflows/ci-security.yml)"] --> Secrets["Job 1: Gitleaks Secret Scan\n[BLOCKING exit 1]"]
+    Push --> Deps["Job 2: Dependency Scans\n- pip-audit [BLOCKING]\n- npm audit high [BLOCKING]\n- npm audit low [WARN]"]
+    Push --> Tests["Job 3: App & IP Hygiene Tests\n- pytest -v [BLOCKING]\n- tsc + vite build\n- No .map / localhost:8000 / prompts [BLOCKING]"]
+
+    Secrets --> Images["Job 4: Container & IaC Scans (Trivy)\n- Backend CRITICAL ignore-unfixed [BLOCKING]\n- Frontend CRITICAL ignore-unfixed [BLOCKING]\n- Repo FS HIGH/CRITICAL [WARN]"]
+    Tests --> Images
+    Deps --> Release["Release Candidate Approved\n(Local Parity: scripts/run_security_scans.ps1)"]
+    Images --> Release

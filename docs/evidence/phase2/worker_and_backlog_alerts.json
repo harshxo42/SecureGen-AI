@@ -1,0 +1,67 @@
+{
+  "worker_unavailable_detection_seconds": 42.9,
+  "queue_backlog_detection_seconds": 82.95,
+  "recovery_seconds": 15.02,
+  "fired_alert_snapshots": {
+    "WorkerUnavailable": {
+      "annotations": {
+        "description": "Zero Celery workers have published a Redis heartbeat within the last 25s. Queued video generation jobs will stall.",
+        "runbook_action": "Check docker-compose ps and worker logs; restart worker container and verify Redis broker reachability.",
+        "summary": "No active Celery workers online",
+        "threshold": "securegen_workers_online == 0 for 30s"
+      },
+      "endsAt": "2026-12-29T11:26:34.225Z",
+      "fingerprint": "69c59a8f7b58f6e2",
+      "receivers": [
+        {
+          "name": "local-alertmanager-ui"
+        }
+      ],
+      "startsAt": "2026-12-29T11:22:34.225Z",
+      "status": {
+        "inhibitedBy": [],
+        "silencedBy": [],
+        "state": "active"
+      },
+      "updatedAt": "2026-12-29T11:22:34.232Z",
+      "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=securegen_workers_online+%3D%3D+0&g0.tab=1",
+      "labels": {
+        "alertname": "WorkerUnavailable",
+        "instance": "backend:8000",
+        "job": "securegen-backend",
+        "severity": "critical",
+        "team": "devops"
+      }
+    },
+    "ExcessiveQueueBacklogOrStalledJobs": {
+      "annotations": {
+        "description": "Redis Celery queue length exceeded 20 or stale jobs exceeded timeout without worker progress.",
+        "runbook_action": "Verify worker concurrency and health, scale worker replicas if load is legitimate, and check Celery Beat reconciliation logs.",
+        "summary": "Excessive Celery queue backlog or stalled jobs detected",
+        "threshold": "queue_length > 20 OR stale_count > 0 for 1m"
+      },
+      "endsAt": "2026-12-29T11:27:19.225Z",
+      "fingerprint": "e7c61157ca1b7598",
+      "receivers": [
+        {
+          "name": "local-alertmanager-ui"
+        }
+      ],
+      "startsAt": "2026-12-29T11:23:19.225Z",
+      "status": {
+        "inhibitedBy": [],
+        "silencedBy": [],
+        "state": "active"
+      },
+      "updatedAt": "2026-12-29T11:23:19.234Z",
+      "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=securegen_redis_queue_length+%3E+20+or+securegen_jobs_stale_count+%3E+0&g0.tab=1",
+      "labels": {
+        "alertname": "ExcessiveQueueBacklogOrStalledJobs",
+        "instance": "backend:8000",
+        "job": "securegen-backend",
+        "severity": "warning",
+        "team": "devops"
+      }
+    }
+  }
+}

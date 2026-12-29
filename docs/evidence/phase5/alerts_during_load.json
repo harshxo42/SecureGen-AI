@@ -1,0 +1,60 @@
+[
+  {
+    "annotations": {
+      "description": "FastAPI request rate exceeded 0.8 req/s (~7x normal baseline traffic), indicating a burst, scraping probe, or load spike.",
+      "runbook_action": "Check Nginx access logs and 429 rate-limit responses, verify synthetic-probe health, and confirm no unauthorized scraping is occurring.",
+      "summary": "Abnormal API request volume detected",
+      "threshold": "sum(rate(securegen_http_requests_total[1m])) > 0.8 for 15s"
+    },
+    "endsAt": "2026-12-29T13:04:57.281Z",
+    "fingerprint": "64b91bf6a95bdf1f",
+    "receivers": [
+      {
+        "name": "local-alertmanager-ui"
+      }
+    ],
+    "startsAt": "2026-12-29T12:58:27.281Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-29T13:00:57.285Z",
+    "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=sum%28rate%28securegen_http_requests_total%5B1m%5D%29%29+%3E+0.8&g0.tab=1",
+    "labels": {
+      "alertname": "AbnormalAPIRequestVolume",
+      "severity": "warning",
+      "team": "security"
+    }
+  },
+  {
+    "annotations": {
+      "description": "Redis Celery queue length exceeded 20 or stale jobs exceeded timeout without worker progress.",
+      "runbook_action": "Verify worker concurrency and health, scale worker replicas if load is legitimate, and check Celery Beat reconciliation logs.",
+      "summary": "Excessive Celery queue backlog or stalled jobs detected",
+      "threshold": "queue_length > 20 OR stale_count > 0 for 1m"
+    },
+    "endsAt": "2026-12-29T13:04:34.225Z",
+    "fingerprint": "e7c61157ca1b7598",
+    "receivers": [
+      {
+        "name": "local-alertmanager-ui"
+      }
+    ],
+    "startsAt": "2026-12-29T12:59:19.225Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-29T13:00:34.231Z",
+    "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=securegen_redis_queue_length+%3E+20+or+securegen_jobs_stale_count+%3E+0&g0.tab=1",
+    "labels": {
+      "alertname": "ExcessiveQueueBacklogOrStalledJobs",
+      "instance": "backend:8000",
+      "job": "securegen-backend",
+      "severity": "warning",
+      "team": "devops"
+    }
+  }
+]

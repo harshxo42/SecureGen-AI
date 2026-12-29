@@ -1,0 +1,41 @@
+{
+  "grafana_datasources": [
+    "Prometheus"
+  ],
+  "grafana_dashboard_title": "SecureGen AI \u2014 Production Operations",
+  "grafana_panel_count": 13,
+  "prometheus_targets": [
+    {
+      "job": "celery-exporter",
+      "health": "up"
+    },
+    {
+      "job": "prometheus",
+      "health": "up"
+    },
+    {
+      "job": "redis-exporter",
+      "health": "up"
+    },
+    {
+      "job": "securegen-backend",
+      "health": "up"
+    },
+    {
+      "job": "synthetic-probe",
+      "health": "up"
+    }
+  ],
+  "required_metrics_present": {
+    "securegen_http_requests_total": true,
+    "securegen_http_request_duration_seconds_bucket": true,
+    "securegen_redis_queue_length": true,
+    "securegen_jobs_by_status": true,
+    "securegen_workers_online": true,
+    "securegen_job_processing_duration_seconds_bucket": true,
+    "securegen_credit_ledger_events_total": true,
+    "securegen_dependency_up": true
+  },
+  "traced_request_id": "trace-3f5d8f0b1187",
+  "traced_job_id": "d2134ad6-7df7-4d3a-8578-66543407afa0"
+}

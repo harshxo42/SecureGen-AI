@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph Targets["Monitored Targets"]
+        BE["FastAPI /metrics\n(HTTP, Latency, Jobs, Credits,\nAuth Failures, Admin, Heartbeats)"]
+        RE["Redis Exporter (:9121)\nQueue Length & Broker Health"]
+        CE["Celery Exporter (:9808)\nTask Success / Failure Events"]
+        SP["Playwright Synthetic Probe (:9115)\nHeadless Chromium UI Sign-in + Generate"]
+    end
+
+    Prom["Prometheus (:9090)\n15s Scrape & Rule Eval"]
+    BE --> Prom
+    RE --> Prom
+    CE --> Prom
+    SP --> Prom
+
+    Prom -->|"5 Operational Alerts\n(GenerationUserJourneyFailure <5m,\nWorkerUnavailable, HighAPIErrorRate,\nExcessiveQueueBacklogOrStalledJobs,\nDependencyConnectivityLoss)"| AM["Alertmanager (:9093)"]
+    Prom -->|"3 Security Alerts\n(RepeatedAuthorizationFailures,\nAbnormalAPIRequestVolume,\nUnexpectedAdminActivity)"| AM
+
+    Graf["Grafana (:3001)\nSecureGen AI — Production Operations\n(13 Live Panels)"] -->|"PromQL"| Prom

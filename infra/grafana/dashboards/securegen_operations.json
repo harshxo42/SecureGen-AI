@@ -1,0 +1,291 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- Grafana --" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Backend API Availability",
+      "description": "Prometheus scrape reachability of the FastAPI backend (/metrics).",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "up{job=\"securegen-backend\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Synthetic User Journey",
+      "description": "Headless Chromium end-to-end check: frontend load + sign-in + Generate Video Ad click.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 5, "x": 4, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_synthetic_generate_success", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "FAILING", "color": "red" }, "1": { "text": "HEALTHY", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Database & Redis Connectivity",
+      "description": "Live PostgreSQL and Redis health probed by the backend.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 5, "x": 9, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_dependency_up", "legendFormat": "{{dependency}}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Workers Online (Heartbeat)",
+      "description": "Number of active Celery workers publishing live Redis heartbeats.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 5, "x": 14, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_workers_online", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Firing Alerts",
+      "description": "Total active Prometheus alerts currently in firing state.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 5, "x": 19, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 1 }] }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "HTTP Request Throughput by Route",
+      "description": "Requests per second grouped by normalized FastAPI route template.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "sum(rate(securegen_http_requests_total{route=~\"/api/.*|/unmatched\"}[1m])) by (route)", "legendFormat": "{{route}}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "reqps" }
+      }
+    },
+    {
+      "id": 7,
+      "title": "HTTP Error Rate (4xx & 5xx)",
+      "description": "Percentage of API requests returning 4xx or 5xx responses. Shows 0% when backend target is up and traffic is healthy; shows No data when target is down or telemetry is missing.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "(100 * ((sum(rate(securegen_http_requests_total{status_class=\"5xx\"}[2m])) or (0 * sum(rate(securegen_http_requests_total[2m])))) / clamp_min(sum(rate(securegen_http_requests_total[2m])), 0.001))) and on() (up{job=\"securegen-backend\"} == 1)",
+          "legendFormat": "5xx Error %",
+          "refId": "A"
+        },
+        {
+          "expr": "(100 * ((sum(rate(securegen_http_requests_total{status_class=\"4xx\"}[2m])) or (0 * sum(rate(securegen_http_requests_total[2m])))) / clamp_min(sum(rate(securegen_http_requests_total[2m])), 0.001))) and on() (up{job=\"securegen-backend\"} == 1)",
+          "legendFormat": "4xx Error %",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 2 }, { "color": "red", "value": 5 }] }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "API Response Time (p50 / p95 / p99)",
+      "description": "End-to-end FastAPI request latency quantiles over 5-minute window.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(securegen_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(securegen_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(securegen_http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p99",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 0.5 }, { "color": "red", "value": 1.0 }] }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Queue Backlog & Job Lifecycle States",
+      "description": "Redis Celery list depth alongside queued, processing, and stale jobs in PostgreSQL.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_redis_queue_length", "legendFormat": "Redis Queue Length", "refId": "A" },
+        { "expr": "securegen_jobs_by_status{status=\"queued\"}", "legendFormat": "DB Queued", "refId": "B" },
+        { "expr": "securegen_jobs_by_status{status=\"processing\"}", "legendFormat": "DB Processing", "refId": "C" },
+        { "expr": "securegen_jobs_stale_count", "legendFormat": "Stale Jobs", "refId": "D" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Job Outcomes & Failure Rate",
+      "description": "Cumulative completed vs failed video jobs and Celery task failure ratio.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 20 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_jobs_by_status{status=\"completed\"}", "legendFormat": "Completed Jobs (DB)", "refId": "A" },
+        { "expr": "securegen_jobs_by_status{status=\"failed\"}", "legendFormat": "Failed Jobs (DB)", "refId": "B" },
+        {
+          "expr": "100 * (sum(rate(celery_task_failed_total[5m])) / clamp_min(sum(rate(celery_task_succeeded_total[5m])) + sum(rate(celery_task_failed_total[5m])), 0.001))",
+          "legendFormat": "Task Failure % (5m)",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      }
+    },
+    {
+      "id": 11,
+      "title": "Job Processing Duration (p50 / p95)",
+      "description": "Measured worker execution duration across completed jobs.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 20 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(securegen_job_processing_duration_seconds_bucket) by (le))",
+          "legendFormat": "Job Duration p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(securegen_job_processing_duration_seconds_bucket) by (le))",
+          "legendFormat": "Job Duration p95",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s" }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Credit Lifecycle Activity (Reserve / Capture / Release)",
+      "description": "Real-time active reserved credits and cumulative ledger transaction events.",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 28 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "securegen_credits_currently_reserved", "legendFormat": "Currently Reserved Credits", "refId": "A" },
+        { "expr": "securegen_credit_ledger_events_total{entry_type=\"reserve\"}", "legendFormat": "Reserve Events", "refId": "B" },
+        { "expr": "securegen_credit_ledger_events_total{entry_type=\"capture\"}", "legendFormat": "Capture Events", "refId": "C" },
+        { "expr": "securegen_credit_ledger_events_total{entry_type=\"release\"}", "legendFormat": "Release Events", "refId": "D" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Active Prometheus Alerts",
+      "description": "Currently pending or firing operational alerts (shows 'No active alerts' when system is healthy).",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 28 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "ALERTS{alertstate=~\"pending|firing\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No active alerts"
+        }
+      }
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["securegen", "devops", "operations"],
+  "templating": { "list": [] },
+  "time": { "from": "now-30m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "SecureGen AI — Production Operations",
+  "uid": "securegen-prod-ops",
+  "version": 1
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "job": "celery-exporter",
+    "instance": "celery-exporter:9808",
+    "health": "up",
+    "lastScrape": "2026-12-29T14:15:00.355538501Z",
+    "lastError": ""
+  },
+  {
+    "job": "prometheus",
+    "instance": "localhost:9090",
+    "health": "up",
+    "lastScrape": "2026-12-29T14:15:15.400654152Z",
+    "lastError": ""
+  },
+  {
+    "job": "redis-exporter",
+    "instance": "redis-exporter:9121",
+    "health": "up",
+    "lastScrape": "2026-12-29T14:15:02.758921507Z",
+    "lastError": ""
+  },
+  {
+    "job": "securegen-backend",
+    "instance": "backend:8000",
+    "health": "up",
+    "lastScrape": "2026-12-29T14:15:13.704957113Z",
+    "lastError": ""
+  },
+  {
+    "job": "synthetic-probe",
+    "instance": "synthetic-probe:9115",
+    "health": "up",
+    "lastScrape": "2026-12-29T14:15:14.179052552Z",
+    "lastError": ""
+  }
+]

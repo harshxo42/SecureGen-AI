@@ -1,0 +1,743 @@
+{
+  "phase": "baseline",
+  "stages": [
+    {
+      "stage_users": 10,
+      "duration_seconds": 61.57,
+      "locust_exit_code": 0,
+      "queue_len_before": 0,
+      "queue_len_after": 11,
+      "db_jobs_snapshot": {
+        "queued": 11,
+        "processing": 4,
+        "completed": 192,
+        "failed": 0
+      },
+      "status_summary": {
+        "status_counts": {
+          "200": 119,
+          "202": 15,
+          "429": 38
+        },
+        "endpoint_status_counts": {
+          "/api/auth/me": {
+            "200": 28
+          },
+          "/api/generate": {
+            "202": 15,
+            "429": 38
+          },
+          "/api/jobs": {
+            "200": 24
+          },
+          "/api/jobs/{id}": {
+            "200": 67
+          }
+        },
+        "jobs_created_count": 15,
+        "sample_job_ids": [
+          "a2d01314-ca28-4b6f-9a66-bfc64d9cc68a",
+          "59b459d8-87bc-49f3-9424-8b8d9eecc1d2",
+          "1df0fbab-e828-42ad-9279-49c8279399e6",
+          "6a95a5ea-f37e-419b-92c9-583ed81ee093",
+          "ad489906-2f45-49e0-9157-3b4ddc53f3e0",
+          "54a25789-84cc-4d39-bebc-9199ec671215",
+          "ada21263-0d71-42fd-aa8f-fcf5762abc00",
+          "283b1c05-c2b7-4347-ac92-a9f17b0891cf",
+          "46542fbe-0041-47f4-ba77-f0c3dcc0eef4",
+          "4f80410a-7b98-4d8c-81d8-6a7b8692bb7f"
+        ]
+      },
+      "locust_csv_stats": [
+        {
+          "Type": "GET",
+          "Name": "/api/auth/me",
+          "Request Count": "28",
+          "Failure Count": "0",
+          "Median Response Time": "11",
+          "Average Response Time": "14.482345214413986",
+          "Min Response Time": "7.892450999861467",
+          "Max Response Time": "44.8397180007305",
+          "Average Content Size": "254.82142857142858",
+          "Requests/s": "0.9562675840324822",
+          "Failures/s": "0.0",
+          "50%": "12",
+          "66%": "15",
+          "75%": "16",
+          "80%": "16",
+          "90%": "26",
+          "95%": "37",
+          "98%": "45",
+          "99%": "45",
+          "99.9%": "45",
+          "99.99%": "45",
+          "100%": "45"
+        },
+        {
+          "Type": "POST",
+          "Name": "/api/generate",
+          "Request Count": "53",
+          "Failure Count": "0",
+          "Median Response Time": "7",
+          "Average Response Time": "20.931971150824914",
+          "Min Response Time": "2.9895890002080705",
+          "Max Response Time": "140.04353699965577",
+          "Average Content Size": "158.03773584905662",
+          "Requests/s": "1.8100779269186271",
+          "Failures/s": "0.0",
+          "50%": "7",
+          "66%": "9",
+          "75%": "28",
+          "80%": "32",
+          "90%": "59",
+          "95%": "96",
+          "98%": "120",
+          "99%": "140",
+          "99.9%": "140",
+          "99.99%": "140",
+          "100%": "140"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs",
+          "Request Count": "24",
+          "Failure Count": "0",
+          "Median Response Time": "13",
+          "Average Response Time": "18.11984620834058",
+          "Min Response Time": "8.852142000250751",
+          "Max Response Time": "53.763365000122576",
+          "Average Content Size": "2.0",
+          "Requests/s": "0.819657929170699",
+          "Failures/s": "0.0",
+          "50%": "14",
+          "66%": "16",
+          "75%": "21",
+          "80%": "21",
+          "90%": "47",
+          "95%": "52",
+          "98%": "54",
+          "99%": "54",
+          "99.9%": "54",
+          "99.99%": "54",
+          "100%": "54"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs/{id}",
+          "Request Count": "67",
+          "Failure Count": "0",
+          "Median Response Time": "15",
+          "Average Response Time": "14.49434061203701",
+          "Min Response Time": "7.783258000927162",
+          "Max Response Time": "42.47895699882065",
+          "Average Content Size": "529.7611940298508",
+          "Requests/s": "2.288211718934868",
+          "Failures/s": "0.0",
+          "50%": "15",
+          "66%": "16",
+          "75%": "17",
+          "80%": "18",
+          "90%": "19",
+          "95%": "22",
+          "98%": "23",
+          "99%": "42",
+          "99.9%": "42",
+          "99.99%": "42",
+          "100%": "42"
+        },
+        {
+          "Type": "",
+          "Name": "Aggregated",
+          "Request Count": "172",
+          "Failure Count": "0",
+          "Median Response Time": "12",
+          "Average Response Time": "16.98196085467422",
+          "Min Response Time": "2.9895890002080705",
+          "Max Response Time": "140.04353699965577",
+          "Average Content Size": "296.81976744186045",
+          "Requests/s": "5.874215159056677",
+          "Failures/s": "0.0",
+          "50%": "12",
+          "66%": "16",
+          "75%": "17",
+          "80%": "19",
+          "90%": "31",
+          "95%": "47",
+          "98%": "76",
+          "99%": "120",
+          "99.9%": "140",
+          "99.99%": "140",
+          "100%": "140"
+        }
+      ],
+      "docker_stats_before": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.7MiB / 7.594GiB",
+          "mem_pct": "0.15%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.20%",
+          "mem_usage": "91.84MiB / 7.594GiB",
+          "mem_pct": "1.18%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "0.07%",
+          "mem_usage": "227.6MiB / 7.594GiB",
+          "mem_pct": "2.93%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "0.16%",
+          "mem_usage": "41.48MiB / 7.594GiB",
+          "mem_pct": "0.53%",
+          "pids": "11"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "0.90%",
+          "mem_usage": "7.117MiB / 7.594GiB",
+          "mem_pct": "0.09%",
+          "pids": "6"
+        }
+      ],
+      "docker_stats_end": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.44MiB / 7.594GiB",
+          "mem_pct": "0.15%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.23%",
+          "mem_usage": "91.42MiB / 7.594GiB",
+          "mem_pct": "1.18%",
+          "pids": "7"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "0.04%",
+          "mem_usage": "251.7MiB / 7.594GiB",
+          "mem_pct": "3.24%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "0.06%",
+          "mem_usage": "49.82MiB / 7.594GiB",
+          "mem_pct": "0.64%",
+          "pids": "15"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "0.76%",
+          "mem_usage": "7.273MiB / 7.594GiB",
+          "mem_pct": "0.09%",
+          "pids": "6"
+        }
+      ]
+    },
+    {
+      "stage_users": 25,
+      "duration_seconds": 35.98,
+      "locust_exit_code": 0,
+      "queue_len_before": 11,
+      "queue_len_after": 27,
+      "db_jobs_snapshot": {
+        "queued": 27,
+        "processing": 4,
+        "completed": 196,
+        "failed": 0
+      },
+      "status_summary": {
+        "status_counts": {
+          "429": 293,
+          "200": 181,
+          "202": 17
+        },
+        "endpoint_status_counts": {
+          "/api/generate": {
+            "429": 148,
+            "202": 17
+          },
+          "/api/jobs": {
+            "200": 83,
+            "429": 64
+          },
+          "/api/auth/me": {
+            "200": 54,
+            "429": 40
+          },
+          "/api/jobs/{id}": {
+            "200": 44,
+            "429": 41
+          }
+        },
+        "jobs_created_count": 17,
+        "sample_job_ids": [
+          "373b4fe7-9871-4e48-8d5f-6f1908a8dc22",
+          "bc76abef-b851-451b-804f-b90ac5806ae8",
+          "ea37a69c-e3ac-402e-b625-812a9ed2bfbc",
+          "2b9bd374-38c8-4caa-8daf-5b464d5a0419",
+          "12fbb6c8-9b08-4046-9263-522196727df1",
+          "3017d9e6-d6ac-40bc-949f-406f3a51e5db",
+          "4fa3e533-5df2-4bd8-af5a-e1678b6d67fc",
+          "7192057d-ee13-4d95-9c35-b29a38b991e3",
+          "451c7017-5d92-41b2-8da6-e9bb732eab85",
+          "b0b65bb6-1c6a-4037-831a-c1b648d8d6c2"
+        ]
+      },
+      "locust_csv_stats": [
+        {
+          "Type": "GET",
+          "Name": "/api/auth/me",
+          "Request Count": "94",
+          "Failure Count": "0",
+          "Median Response Time": "10",
+          "Average Response Time": "10.528163489420587",
+          "Min Response Time": "2.531313000872615",
+          "Max Response Time": "58.293791000323836",
+          "Average Content Size": "215.14893617021278",
+          "Requests/s": "2.753014584411834",
+          "Failures/s": "0.0",
+          "50%": "10",
+          "66%": "12",
+          "75%": "14",
+          "80%": "15",
+          "90%": "17",
+          "95%": "19",
+          "98%": "29",
+          "99%": "58",
+          "99.9%": "58",
+          "99.99%": "58",
+          "100%": "58"
+        },
+        {
+          "Type": "POST",
+          "Name": "/api/generate",
+          "Request Count": "164",
+          "Failure Count": "0",
+          "Median Response Time": "6",
+          "Average Response Time": "17.420230420700648",
+          "Min Response Time": "2.351840001210803",
+          "Max Response Time": "280.14411399999517",
+          "Average Content Size": "160.5487804878049",
+          "Requests/s": "4.803131828122774",
+          "Failures/s": "0.0",
+          "50%": "6",
+          "66%": "7",
+          "75%": "8",
+          "80%": "9",
+          "90%": "27",
+          "95%": "40",
+          "98%": "260",
+          "99%": "270",
+          "99.9%": "280",
+          "99.99%": "280",
+          "100%": "280"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs",
+          "Request Count": "144",
+          "Failure Count": "0",
+          "Median Response Time": "10",
+          "Average Response Time": "12.68818424301167",
+          "Min Response Time": "2.6886779996857513",
+          "Max Response Time": "131.4774779984873",
+          "Average Content Size": "160.59027777777777",
+          "Requests/s": "4.217384044205363",
+          "Failures/s": "0.0",
+          "50%": "10",
+          "66%": "14",
+          "75%": "16",
+          "80%": "16",
+          "90%": "19",
+          "95%": "30",
+          "98%": "48",
+          "99%": "76",
+          "99.9%": "130",
+          "99.99%": "130",
+          "100%": "130"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs/{id}",
+          "Request Count": "83",
+          "Failure Count": "0",
+          "Median Response Time": "10",
+          "Average Response Time": "9.613421819344092",
+          "Min Response Time": "2.751817000898882",
+          "Max Response Time": "27.742431999286055",
+          "Average Content Size": "350.06024096385545",
+          "Requests/s": "2.4308533032572575",
+          "Failures/s": "0.0",
+          "50%": "10",
+          "66%": "12",
+          "75%": "14",
+          "80%": "15",
+          "90%": "16",
+          "95%": "18",
+          "98%": "27",
+          "99%": "28",
+          "99.9%": "28",
+          "99.99%": "28",
+          "100%": "28"
+        },
+        {
+          "Type": "",
+          "Name": "Aggregated",
+          "Request Count": "485",
+          "Failure Count": "0",
+          "Median Response Time": "7",
+          "Average Response Time": "13.34345917319522",
+          "Min Response Time": "2.351840001210803",
+          "Max Response Time": "280.14411399999517",
+          "Average Content Size": "203.57525773195877",
+          "Requests/s": "14.204383759997228",
+          "Failures/s": "0.0",
+          "50%": "7",
+          "66%": "11",
+          "75%": "14",
+          "80%": "15",
+          "90%": "19",
+          "95%": "29",
+          "98%": "53",
+          "99%": "250",
+          "99.9%": "280",
+          "99.99%": "280",
+          "100%": "280"
+        }
+      ],
+      "docker_stats_before": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.2MiB / 7.594GiB",
+          "mem_pct": "0.14%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.26%",
+          "mem_usage": "92.83MiB / 7.594GiB",
+          "mem_pct": "1.19%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "0.11%",
+          "mem_usage": "252.5MiB / 7.594GiB",
+          "mem_pct": "3.25%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "0.03%",
+          "mem_usage": "50.18MiB / 7.594GiB",
+          "mem_pct": "0.65%",
+          "pids": "15"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "1.53%",
+          "mem_usage": "6.742MiB / 7.594GiB",
+          "mem_pct": "0.09%",
+          "pids": "6"
+        }
+      ],
+      "docker_stats_end": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.47MiB / 7.594GiB",
+          "mem_pct": "0.15%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.21%",
+          "mem_usage": "93.94MiB / 7.594GiB",
+          "mem_pct": "1.21%",
+          "pids": "8"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "0.46%",
+          "mem_usage": "252.6MiB / 7.594GiB",
+          "mem_pct": "3.25%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "4.00%",
+          "mem_usage": "49.54MiB / 7.594GiB",
+          "mem_pct": "0.64%",
+          "pids": "15"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "0.71%",
+          "mem_usage": "6.547MiB / 7.594GiB",
+          "mem_pct": "0.08%",
+          "pids": "6"
+        }
+      ]
+    },
+    {
+      "stage_users": 50,
+      "duration_seconds": 46.07,
+      "locust_exit_code": 0,
+      "queue_len_before": 27,
+      "queue_len_after": 49,
+      "db_jobs_snapshot": {
+        "queued": 48,
+        "processing": 4,
+        "completed": 197,
+        "failed": 0
+      },
+      "status_summary": {
+        "status_counts": {
+          "200": 233,
+          "202": 20,
+          "429": 993
+        },
+        "endpoint_status_counts": {
+          "/api/jobs": {
+            "200": 141,
+            "429": 330
+          },
+          "/api/auth/me": {
+            "200": 55,
+            "429": 194
+          },
+          "/api/generate": {
+            "202": 20,
+            "429": 344
+          },
+          "/api/jobs/{id}": {
+            "200": 37,
+            "429": 125
+          }
+        },
+        "jobs_created_count": 20,
+        "sample_job_ids": [
+          "15f24182-fe84-471c-acc8-ca8304084ca8",
+          "60dc9862-01c5-44fb-9d1b-e94638721f09",
+          "bdc3bdf9-2d7f-4d22-8aaa-ab46166d9138",
+          "18c30292-7dfd-4c9a-9e29-4bfcf43e3617",
+          "e8add243-a101-496e-b023-d4143899a1c5",
+          "251e88c6-d2fd-4405-bd6b-32aac2ad1072",
+          "cfff9b8b-31cc-4865-b1d3-2bde1d723a17",
+          "fcb3577f-dda1-43cd-becb-b6f60d4a92a6",
+          "5d9d2b37-b50e-4ccc-b4fe-78c10b8fe382",
+          "9baabf3c-920c-465a-868a-dceb94c9e8f7"
+        ]
+      },
+      "locust_csv_stats": [
+        {
+          "Type": "GET",
+          "Name": "/api/auth/me",
+          "Request Count": "248",
+          "Failure Count": "0",
+          "Median Response Time": "6",
+          "Average Response Time": "8.996569653214875",
+          "Min Response Time": "1.9803560007858323",
+          "Max Response Time": "145.0098599998455",
+          "Average Content Size": "182.48790322580646",
+          "Requests/s": "5.573533528596909",
+          "Failures/s": "0.0",
+          "50%": "6",
+          "66%": "8",
+          "75%": "9",
+          "80%": "10",
+          "90%": "14",
+          "95%": "17",
+          "98%": "59",
+          "99%": "130",
+          "99.9%": "150",
+          "99.99%": "150",
+          "100%": "150"
+        },
+        {
+          "Type": "POST",
+          "Name": "/api/generate",
+          "Request Count": "363",
+          "Failure Count": "0",
+          "Median Response Time": "5",
+          "Average Response Time": "9.672999316790985",
+          "Min Response Time": "2.11420400046336",
+          "Max Response Time": "219.2280680010299",
+          "Average Content Size": "161.22865013774106",
+          "Requests/s": "8.15803496322854",
+          "Failures/s": "0.0",
+          "50%": "5",
+          "66%": "6",
+          "75%": "7",
+          "80%": "7",
+          "90%": "11",
+          "95%": "29",
+          "98%": "44",
+          "99%": "200",
+          "99.9%": "220",
+          "99.99%": "220",
+          "100%": "220"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs",
+          "Request Count": "468",
+          "Failure Count": "0",
+          "Median Response Time": "6",
+          "Average Response Time": "10.604815675242596",
+          "Min Response Time": "2.0411310015333584",
+          "Max Response Time": "161.1415980005404",
+          "Average Content Size": "223.2457264957265",
+          "Requests/s": "10.51779714267481",
+          "Failures/s": "0.0",
+          "50%": "6",
+          "66%": "9",
+          "75%": "12",
+          "80%": "14",
+          "90%": "18",
+          "95%": "26",
+          "98%": "65",
+          "99%": "140",
+          "99.9%": "160",
+          "99.99%": "160",
+          "100%": "160"
+        },
+        {
+          "Type": "GET",
+          "Name": "/api/jobs/{id}",
+          "Request Count": "162",
+          "Failure Count": "0",
+          "Median Response Time": "6",
+          "Average Response Time": "7.406822209888538",
+          "Min Response Time": "2.132925999831059",
+          "Max Response Time": "22.205368000868475",
+          "Average Content Size": "244.90740740740742",
+          "Requests/s": "3.640775934002819",
+          "Failures/s": "0.0",
+          "50%": "6",
+          "66%": "7",
+          "75%": "9",
+          "80%": "11",
+          "90%": "16",
+          "95%": "19",
+          "98%": "20",
+          "99%": "21",
+          "99.9%": "22",
+          "99.99%": "22",
+          "100%": "22"
+        },
+        {
+          "Type": "",
+          "Name": "Aggregated",
+          "Request Count": "1241",
+          "Failure Count": "0",
+          "Median Response Time": "6",
+          "Average Response Time": "9.593398033850036",
+          "Min Response Time": "1.9803560007858323",
+          "Max Response Time": "219.2280680010299",
+          "Average Content Size": "199.7880741337631",
+          "Requests/s": "27.89014156850308",
+          "Failures/s": "0.0",
+          "50%": "6",
+          "66%": "7",
+          "75%": "9",
+          "80%": "10",
+          "90%": "16",
+          "95%": "20",
+          "98%": "44",
+          "99%": "97",
+          "99.9%": "210",
+          "99.99%": "220",
+          "100%": "220"
+        }
+      ],
+      "docker_stats_before": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.23MiB / 7.594GiB",
+          "mem_pct": "0.14%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.17%",
+          "mem_usage": "93.03MiB / 7.594GiB",
+          "mem_pct": "1.20%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "0.04%",
+          "mem_usage": "253.1MiB / 7.594GiB",
+          "mem_pct": "3.25%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "5.16%",
+          "mem_usage": "50.02MiB / 7.594GiB",
+          "mem_pct": "0.64%",
+          "pids": "15"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "5.34%",
+          "mem_usage": "7.211MiB / 7.594GiB",
+          "mem_pct": "0.09%",
+          "pids": "6"
+        }
+      ],
+      "docker_stats_end": [
+        {
+          "container": "securegen-frontend",
+          "cpu": "0.00%",
+          "mem_usage": "11.46MiB / 7.594GiB",
+          "mem_pct": "0.15%",
+          "pids": "13"
+        },
+        {
+          "container": "securegen-backend",
+          "cpu": "0.16%",
+          "mem_usage": "93.75MiB / 7.594GiB",
+          "mem_pct": "1.21%",
+          "pids": "8"
+        },
+        {
+          "container": "securegen-worker",
+          "cpu": "1.88%",
+          "mem_usage": "253.5MiB / 7.594GiB",
+          "mem_pct": "3.26%",
+          "pids": "6"
+        },
+        {
+          "container": "securegen-postgres",
+          "cpu": "0.71%",
+          "mem_usage": "49.75MiB / 7.594GiB",
+          "mem_pct": "0.64%",
+          "pids": "15"
+        },
+        {
+          "container": "securegen-redis",
+          "cpu": "0.82%",
+          "mem_usage": "6.824MiB / 7.594GiB",
+          "mem_pct": "0.09%",
+          "pids": "6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+flowchart LR
+    User["User / Synthetic Browser\n(Authenticated JWT Session)"] -->|"HTTP :3000"| Edge["Edge Layer: Nginx\n- server_tokens off\n- Security Headers (CSP, XFO, nosniff)\n- WAF Filters (403/405)\n- Tiered Rate Limits (429)"]
+    Edge -->|"Static SPA\n(No secrets / no sourcemaps)"| SPA["React 18 + TypeScript + Vite\nBuilt Bundle (/usr/share/nginx/html)"]
+    Edge -->|"/api/* (X-Request-ID)\nPort 8000 closed to host"| API["FastAPI Backend (:8000)\n- JWT (iss/aud/typ/jti) + RBAC\n- StrictRequestModel (extra=forbid)\n- Redis Invalid-Auth & User Limiter\n- Server-Side Prompt IP Logic"]
+
+    API -->|"edge_net / backend_net\nsecuregen_runtime (NOBYPASSRLS)"| PG[("PostgreSQL 16\n- FORCE ROW LEVEL SECURITY\n- CHECK & Unique Ledger Constraints\n- get_metrics_snapshot()")]
+    API -->|"backend_net\n(internal: true)"| Redis[("Redis 7\n- Celery Broker (DB 0)\n- Result Backend (DB 1)\n- Rate-Limit & Heartbeat Keys")]
+
+    Redis -->|"Task Queue"| Worker["Celery Worker\n(--concurrency=8, securegen_worker)\n- 30-90s Simulated Generation\n- Terminal Status Guards\n- Idempotent Credit Capture/Release"]
+    Beat["Celery Beat\n(Every 120s)"] -->|"reconcile_stale_jobs_task"| Redis
+    Worker --> PG
+
+    Probe["Playwright Synthetic Probe\n(Headless Chromium, every 30s)"] -->|"Exercises real UI\nrole=probe"| Edge
+    Prom["Prometheus (:9090, 127.0.0.1)\n15s Scrape"] -->|"Scrapes /metrics"| API
+    Prom -->|"Scrapes :9115"| Probe
+    Prom -->|"Scrapes :9121"| RE["Redis Exporter"]
+    Prom -->|"Scrapes :9808"| CE["Celery Exporter"]
+    RE --> Redis
+    CE --> Redis
+    Prom -->|"8 Alert Rules\n(5 Ops + 3 Sec)"| AM["Alertmanager (:9093, 127.0.0.1)"]
+    Grafana["Grafana (:3001, 127.0.0.1)\n13-Panel Operations Dashboard"] -->|"PromQL"| Prom

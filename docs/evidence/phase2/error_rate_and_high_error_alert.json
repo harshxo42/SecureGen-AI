@@ -1,0 +1,56 @@
+{
+  "baseline_panel7": {
+    "5xx_percent": 0.0,
+    "4xx_percent": 0.0
+  },
+  "controlled_4xx_codes": [
+    401,
+    401,
+    401,
+    401,
+    401,
+    401
+  ],
+  "measured_4xx_percent": 12.24,
+  "controlled_503_codes": [
+    503,
+    503,
+    503,
+    503,
+    503,
+    503
+  ],
+  "measured_5xx_peak_percent": 15.88,
+  "high_api_error_rate_fired_seconds": 85.59,
+  "high_api_error_rate_resolved_total_seconds": 130.7,
+  "panel7_result_when_backend_down": [],
+  "panel7_restored_to_zero_percent": true,
+  "fired_alert_snapshot": {
+    "annotations": {
+      "description": "FastAPI 5xx error ratio exceeded 5% over the last 2 minutes with at least 3 server errors.",
+      "runbook_action": "Inspect backend JSON logs by request_id, check database/Redis connectivity, and verify recent backend deployments.",
+      "summary": "High 5xx API error rate (> 5%)",
+      "threshold": "> 5% 5xx ratio (>= 3 errors in 2m) for 1m"
+    },
+    "endsAt": "2026-12-29T11:57:19.225Z",
+    "fingerprint": "c30a868f3020ffd9",
+    "receivers": [
+      {
+        "name": "local-alertmanager-ui"
+      }
+    ],
+    "startsAt": "2026-12-29T11:53:19.225Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-29T11:53:19.232Z",
+    "generatorURL": "http://fada2bef067a:9090/graph?g0.expr=%28sum%28rate%28securegen_http_requests_total%7Bstatus_class%3D%225xx%22%7D%5B2m%5D%29%29+%2F+clamp_min%28sum%28rate%28securegen_http_requests_total%5B2m%5D%29%29%2C+0.001%29%29+%3E+0.05+and+sum%28increase%28securegen_http_requests_total%7Bstatus_class%3D%225xx%22%7D%5B2m%5D%29%29+%3E%3D+3&g0.tab=1",
+    "labels": {
+      "alertname": "HighAPIErrorRate",
+      "severity": "critical",
+      "team": "backend"
+    }
+  }
+}
