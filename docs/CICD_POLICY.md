@@ -27,4 +27,4 @@ Use the local verification script (uses free Docker containers and `npm`):
 powershell -ExecutionPolicy Bypass -File scripts/run_security_scans.ps1
 ```
 
-*Note on GitHub Actions vs. Local Execution:* GitHub Actions workflow execution itself requires pushing to GitHub (not performed until candidate approval). All underlying scanners (`gitleaks`, `pip-audit`, `npm audit`, `trivy`, `pytest`) are executed and verified locally.
+*Note on GitHub Actions vs. Local Execution:* All underlying scanners (`gitleaks`, `pip-audit`, `npm audit`, `trivy`, `pytest`) are verified locally via `scripts/run_security_scans.ps1`. On the initial hosted GitHub Actions run (`https://github.com/harshxo42/SecureGen-AI/actions/runs/52544412341`, commit `90ce876`), `Secret Scan (Gitleaks)`, `Dependency Vulnerability Scans`, and `Automated Tests & Bundle IP Check` passed, while `Container Image & IaC Scan (Trivy)` failed to resolve `aquasecurity/trivy-action@0.29.0` (official tags require `v`-prefixed releases). The workflow was remediated by pinning all three Trivy steps to the verified `v0.36.0` commit SHA (`ed142fd0673e97e23eac54620cfb913e5ce36c25`), pending re-run verification.

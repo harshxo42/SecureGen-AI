@@ -110,7 +110,7 @@ jobs:
           docker build -t securegen-frontend:ci ./frontend
 
       - name: Trivy scan backend image — CRITICAL CVEs (Blocking)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: securegen-backend:ci
           format: table
@@ -119,7 +119,7 @@ jobs:
           severity: CRITICAL
 
       - name: Trivy scan frontend image — CRITICAL CVEs (Blocking)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: securegen-frontend:ci
           format: table
@@ -128,7 +128,7 @@ jobs:
           severity: CRITICAL
 
       - name: Trivy scan images — HIGH & IaC Config Advisories (Warning)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         continue-on-error: true
         with:
           scan-type: fs
